@@ -1,0 +1,6 @@
+{
+  "name": "Picklebox",
+  "description": "Small-batch homemade Indian pickles crafted in Pimpri-Chinchwad and Pune. Seasonal pre-order drops, tasting flights, meal-pairing guides, and local pickup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
