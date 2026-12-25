@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { BagDrawer } from './components/BagDrawer';
-import { FeedbackSection } from './components/FeedbackSection';
+import { FeedbackDrawer } from './components/FeedbackSection';
 import { Header } from './components/Header';
+import { JharokhaDivider, LotusCornerFrame } from './components/IndianMotifs';
+import { MandalaLogo } from './components/MandalaLogo';
 import { MealPairings } from './components/MealPairings';
 import { QueryWidget } from './components/QueryWidget';
 import { RefillAndPickup } from './components/RefillAndPickup';
@@ -68,6 +70,7 @@ export default function App() {
   });
 
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -309,90 +312,120 @@ export default function App() {
   const bagCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-[#F8F7F4] text-[#1A1918]">
+    <div id="top" className="min-h-screen flex flex-col bg-[#FFF6E5] text-[#26110E]">
       <Header
         bagCount={bagCount}
         appliedPromoCode={appliedPromoCode}
         onOpenBag={() => setIsBagOpen(true)}
         onApplyRefillCode={() => handleApplyPromo('REFILL10')}
+        onOpenFeedback={() => setIsFeedbackOpen(true)}
       />
       <ScrollProgressRail />
 
       <main className="flex-1 overflow-x-clip">
-        {/* Editorial Split Hero */}
+        {/* Indian Haveli Jharokha Arch Hero */}
         <ScrollSection>
-          <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-              <HeroParallax
-                speed={-0.09}
-                className="lg:col-span-6 flex flex-col justify-center py-4 lg:py-8"
-              >
-                <p className="text-xs font-medium text-[#5C5852] mb-3">
-                  Pimpri-Chinchwad &amp; Pune · Small-batch home kitchen
-                </p>
-                <h1 className="font-display text-[clamp(2.4rem,4.5vw,3.75rem)] font-medium leading-[1.08] tracking-tight text-[#1A1918]">
-                  Sun-cured homemade achar, sealed in small runs.
-                </h1>
-                <p className="mt-5 text-base leading-relaxed text-[#5C5852] max-w-[54ch]">
-                  Family recipes pressed in wood-mill oil with zero artificial preservatives. Order
-                  seasonal pre-order batches before they close, sample a 3-jar flight, or pick up
-                  warm jars across Pune every weekend.
-                </p>
+          <section className="rajasthan-hero-wash border-b border-[#DDA15E]/65">
+            <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-12 pb-12 sm:pt-16 sm:pb-16">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <HeroParallax
+                  speed={-0.08}
+                  className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left py-2 lg:py-6"
+                >
+                  <div className="inline-flex items-center justify-center lg:justify-start gap-2.5 text-xs font-semibold text-[#B81D4E] mb-4">
+                    <span className="h-px w-8 bg-[#D97706]" aria-hidden="true" />
+                    <span>Royal Rajasthani Craft · Pimpri-Chinchwad &amp; Pune</span>
+                    <span className="h-px w-8 bg-[#D97706] lg:hidden" aria-hidden="true" />
+                  </div>
+                  <h1 className="font-display text-[clamp(2.5rem,4.7vw,3.95rem)] font-semibold leading-[1.06] tracking-tight text-[#26110E]">
+                    Sun-cured homemade achar, sealed in small royal runs.
+                  </h1>
+                  <p className="mt-5 text-[15px] sm:text-base leading-relaxed text-[#64382A] max-w-[54ch] mx-auto lg:mx-0">
+                    Heritage family recipes pressed in wood-mill mustard oil with hand-pounded
+                    Rajasthani-inspired spices and zero preservatives. Reserve seasonal batches
+                    before they close, build a 4-jar tester dabba, or pick up warm glass jars
+                    across Pune every weekend.
+                  </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-5">
-                  <a
-                    href="#drops"
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#F8F7F4] bg-[#1F3A2C] hover:bg-[#162B20] transition-colors rounded-sm whitespace-nowrap"
-                  >
-                    <span>Shop Seasonal Drops</span>
-                    <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
-                  </a>
-                  <a
-                    href="#tester-box"
-                    className="text-sm font-medium text-[#1A1918] underline underline-offset-4 decoration-[#E2DFD8] hover:decoration-[#1F3A2C] transition-colors whitespace-nowrap"
-                  >
-                    Build a tester box (4 × 100g)
-                  </a>
-                </div>
-              </HeroParallax>
-
-              <div className="lg:col-span-6 min-h-[300px] sm:min-h-[380px] overflow-hidden bg-[#F0EEE9] border border-[#E2DFD8]">
-                <HeroParallax speed={0.14} className="w-full h-full">
-                  <SafeImage
-                    src={IMAGES.hero}
-                    alt="Four glass jars of Picklebox homemade Indian pickles on limestone counter with brass tasting spoon"
-                    fallbackTitle="Picklebox Seasonal Spread"
-                    className="w-full h-full lg:h-full object-cover"
-                  />
+                  <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-5">
+                    <a
+                      href="#drops"
+                      className="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-medium text-[#FFF6E5] bg-[#B81D4E] hover:bg-[#92143B] border border-[#D97706]/60 transition-colors rounded-sm whitespace-nowrap shadow-xs"
+                    >
+                      <span>Shop Seasonal Drops</span>
+                      <ArrowRight className="w-4 h-4 text-[#F5B727]" strokeWidth={1.75} />
+                    </a>
+                    <a
+                      href="#tester-box"
+                      className="text-sm font-semibold text-[#26110E] underline underline-offset-4 decoration-[#D97706] hover:text-[#B81D4E] hover:decoration-[#B81D4E] transition-colors whitespace-nowrap"
+                    >
+                      Build a tester box (4 × 100g)
+                    </a>
+                  </div>
                 </HeroParallax>
-              </div>
-            </div>
 
-            {/* 4-column hairline info strip */}
-            <div className="mt-10 sm:mt-14 pt-6 border-t border-[#E2DFD8] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              <div>
-                <p className="text-sm font-semibold text-[#1A1918] tabular-nums">40–60 jars</p>
-                <p className="text-xs text-[#5C5852] mt-1">
-                  Capped per batch to avoid overproduction
-                </p>
+                {/* Jharokha Arch Framed Hero Photography */}
+                <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                  <div className="relative w-full max-w-[440px] p-2.5 bg-[#FFFDFA] border border-[#DDA15E] rounded-t-[220px] shadow-sm">
+                    <div className="jharokha-arch overflow-hidden bg-[#FBE6D6] aspect-[4/5] w-full">
+                      <HeroParallax speed={0.12} className="w-full h-full">
+                        <SafeImage
+                          src={IMAGES.hero}
+                          alt="Four glass jars of Picklebox homemade Indian pickles on limestone counter with brass tasting spoon"
+                          fallbackTitle="Picklebox Seasonal Spread"
+                          className="w-full h-full object-cover"
+                        />
+                      </HeroParallax>
+                    </div>
+                    <div className="mt-2.5 py-2 border-t border-[#E4BA82] text-center">
+                      <p className="font-display text-sm font-semibold text-[#B81D4E]">
+                        Picklebox · Sun-Cured Heritage Achar
+                      </p>
+                    </div>
+                    <div className="pointer-events-none select-none" aria-hidden="true">
+                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FFF6E5] p-1 rounded-full border border-[#DDA15E]">
+                        <MandalaLogo size={28} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div>
-                <p className="text-sm font-semibold text-[#1A1918]">Zero preservatives</p>
-                <p className="text-xs text-[#5C5852] mt-1">
-                  Cold-pressed oil, rock salt &amp; sunlight
-                </p>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#1A1918]">3- &amp; 4-jar flights</p>
-                <p className="text-xs text-[#5C5852] mt-1">
-                  Mini 100g samplers &amp; festive gifting boxes
-                </p>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#1A1918]">₹0 Pune pickup</p>
-                <p className="text-xs text-[#5C5852] mt-1">
-                  Wakad, Pimple Saudagar, Baner &amp; Kothrud
-                </p>
+
+              {/* 4-column Heritage Ledger Strip */}
+              <div className="relative mt-12 sm:mt-16 py-7 px-5 sm:px-8 bg-[#FFFDFA] indian-frame grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <LotusCornerFrame size={16} />
+                <div>
+                  <p className="font-display text-lg font-semibold text-[#B81D4E] tabular-nums">
+                    40–60 jars
+                  </p>
+                  <p className="text-xs text-[#64382A] mt-1">
+                    Capped per batch to avoid overproduction
+                  </p>
+                </div>
+                <div className="lg:pl-6 lg:border-l lg:border-[#E4BA82]">
+                  <p className="font-display text-lg font-semibold text-[#0A6E6E]">
+                    Zero preservatives
+                  </p>
+                  <p className="text-xs text-[#64382A] mt-1">
+                    Cold-pressed oil, rock salt &amp; sunlight
+                  </p>
+                </div>
+                <div className="lg:pl-6 lg:border-l lg:border-[#E4BA82]">
+                  <p className="font-display text-lg font-semibold text-[#D97706]">
+                    3- &amp; 4-jar flights
+                  </p>
+                  <p className="text-xs text-[#64382A] mt-1">
+                    Mini 100g samplers &amp; festive gifting boxes
+                  </p>
+                </div>
+                <div className="lg:pl-6 lg:border-l lg:border-[#E4BA82]">
+                  <p className="font-display text-lg font-semibold text-[#26110E]">
+                    ₹0 Pune pickup
+                  </p>
+                  <p className="text-xs text-[#64382A] mt-1">
+                    Wakad, Pimple Saudagar, Baner &amp; Kothrud
+                  </p>
+                </div>
               </div>
             </div>
           </section>
@@ -445,41 +478,53 @@ export default function App() {
             onSelectPickupSlot={handleSelectPickupSlot}
           />
         </ScrollSection>
-
-        {/* Customer Feedback */}
-        <ScrollSection side="right">
-          <FeedbackSection onNotify={showToast} />
-        </ScrollSection>
       </main>
 
-      {/* Quiet Editorial Footer */}
-      <footer className="border-t border-[#E2DFD8] bg-[#F0EEE9] py-12">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <p className="font-display text-xl font-medium text-[#1A1918]">Picklebox</p>
-            <p className="text-xs text-[#5C5852] mt-1">
-              Homemade pickles from Pimple Saudagar, Pimpri-Chinchwad · Pune, Maharashtra
+      {/* Royal Rajasthani Haveli Footer */}
+      <footer className="bg-[#5A102A] indian-jaali-dark text-[#FFF6E5]">
+        <div className="rajasthan-trim" aria-hidden="true" />
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 text-center">
+          <div className="inline-flex flex-col items-center">
+            <MandalaLogo size={46} variant="light" />
+            <p className="font-display text-3xl font-semibold text-[#FFF6E5] mt-3">
+              Picklebox
+            </p>
+            <p className="text-xs font-medium text-[#F5B727] mt-1 tracking-wide">
+              Small-Batch Homemade Indian Achar · Royal Jaipur Palette
+            </p>
+            <p className="text-xs text-[#FCEFD9]/85 mt-1.5">
+              Pimple Saudagar, Pimpri-Chinchwad · Pune, Maharashtra
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#5C5852]">
-            <a href="#drops" className="hover:text-[#1A1918] transition-colors">
+          <JharokhaDivider variant="light" className="my-8" />
+
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs font-medium text-[#FCEFD9]/90">
+            <a href="#drops" className="hover:text-[#F5B727] transition-colors">
               Seasonal Drops
             </a>
-            <a href="#flights" className="hover:text-[#1A1918] transition-colors">
+            <span className="text-[#F5B727]/60" aria-hidden="true">
+              ◆
+            </span>
+            <a href="#flights" className="hover:text-[#F5B727] transition-colors">
               Tasting Flights
             </a>
-            <a href="#pairings" className="hover:text-[#1A1918] transition-colors">
+            <span className="text-[#F5B727]/60" aria-hidden="true">
+              ◆
+            </span>
+            <a href="#pairings" className="hover:text-[#F5B727] transition-colors">
               Meal Pairings
             </a>
-            <a href="#pickup" className="hover:text-[#1A1918] transition-colors">
+            <span className="text-[#F5B727]/60" aria-hidden="true">
+              ◆
+            </span>
+            <a href="#pickup" className="hover:text-[#F5B727] transition-colors">
               Refills &amp; Pickup
             </a>
-            <a href="#feedback" className="hover:text-[#1A1918] transition-colors">
-              Feedback
-            </a>
-            <span className="text-[#5C5852]/70">© 2026 Picklebox</span>
           </div>
+          <p className="text-[11px] text-[#F5B727]/75 mt-6">
+            © 2026 Picklebox · Made with sun, spice &amp; patience in Pune
+          </p>
         </div>
       </footer>
 
@@ -499,6 +544,13 @@ export default function App() {
         onCompleteOrder={handleCompleteOrder}
       />
 
+      {/* Slide-Over Feedback Drawer (opened exclusively from hamburger menu) */}
+      <FeedbackDrawer
+        isOpen={isFeedbackOpen}
+        onClose={() => setIsFeedbackOpen(false)}
+        onNotify={showToast}
+      />
+
       {/* Right-corner Query Widget */}
       <QueryWidget onNotify={showToast} />
 
@@ -507,9 +559,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 bg-[#1A1918] text-[#F8F7F4] text-xs font-medium rounded-sm shadow-lg whitespace-nowrap"
+          className="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 bg-[#26110E] text-[#FFF6E5] text-xs font-medium rounded-sm shadow-lg whitespace-nowrap"
         >
-          <Check className="w-3.5 h-3.5 text-[#A7C9B5]" strokeWidth={2.5} />
+          <Check className="w-3.5 h-3.5 text-[#F3C46B]" strokeWidth={2.5} />
           <span>{toast}</span>
         </div>
       )}

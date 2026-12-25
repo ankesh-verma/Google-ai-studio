@@ -14,22 +14,22 @@ export function SafeImage({
   alt,
   className = 'w-full h-full object-cover',
   fallbackTitle = 'Picklebox',
-  accentHex = '#1F3A2C',
+  accentHex = '#B81D4E',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed || !src) {
     return (
       <div
-        className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#F0EEE9]"
+        className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#FBE6D6]"
         style={{
-          backgroundImage: `linear-gradient(145deg, #F0EEE9 0%, ${accentHex}18 100%)`,
+          backgroundImage: `linear-gradient(145deg, #FBE6D6 0%, ${accentHex}18 100%)`,
         }}
         role="img"
         aria-label={alt}
       >
-        <Package className="w-6 h-6 text-[#5C5852] mb-2" strokeWidth={1.5} />
-        <span className="font-display text-sm text-[#1A1918]">{fallbackTitle}</span>
+        <Package className="w-6 h-6 text-[#64382A] mb-2" strokeWidth={1.5} />
+        <span className="font-display text-sm text-[#26110E]">{fallbackTitle}</span>
       </div>
     );
   }

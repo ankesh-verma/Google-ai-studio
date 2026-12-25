@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Eczar", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-canvas: #f8f7f4;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f0eee9;
-  --color-ink: #1a1918;
-  --color-ink-muted: #5c5852;
-  --color-line: #e2dfd8;
-  --color-leaf: #1f3a2c;
-  --color-leaf-hover: #162b20;
-  --color-turmeric: #9a5b13;
-  --color-chili: #8f2d1e;
+  --color-canvas: #fff6e5;
+  --color-surface: #fffdfa;
+  --color-surface-muted: #fbe6d6;
+  --color-ink: #26110e;
+  --color-ink-muted: #64382a;
+  --color-line: #e4ba82;
+  --color-brass: #d97706;
+  --color-crimson: #b81d4e;
+  --color-crimson-hover: #92143b;
+  --color-marigold: #d97706;
+  --color-peacock: #0a6e6e;
+  --color-indigo: #293d7a;
+  --color-sindoor: #c81e32;
 }
 
 @layer base {
@@ -37,8 +40,91 @@
 
   section[id],
   div[id='tester-box'] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 5rem;
   }
+}
+
+/* Vibrant Jaipur block-print diamond trim border (Rani Pink, Marigold, Peacock Teal) */
+.rajasthan-trim {
+  height: 7px;
+  width: 100%;
+  background-color: #b81d4e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='7' viewBox='0 0 36 7'%3E%3Cpolygon points='9,0.5 14,3.5 9,6.5 4,3.5' fill='%23F5B727'/%3E%3Cpolygon points='27,0.5 32,3.5 27,6.5 22,3.5' fill='%2318A0A0'/%3E%3Ccircle cx='18' cy='3.5' r='1.6' fill='%23FFF6E5'/%3E%3Ccircle cx='0' cy='3.5' r='1.3' fill='%23FFF6E5'/%3E%3Ccircle cx='36' cy='3.5' r='1.3' fill='%23FFF6E5'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Scalloped Rajasthani palace canopy / marigold toran border */
+.indian-toran {
+  height: 11px;
+  width: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='11' viewBox='0 0 36 11'%3E%3Cpath d='M0 0 Q9 10 18 0 Q27 10 36 0' fill='%23B81D4E' fill-opacity='0.22' stroke='%23D97706' stroke-width='1.1' stroke-opacity='0.85'/%3E%3Ccircle cx='9' cy='5.5' r='1.8' fill='%23F5B727' stroke='%23B81D4E' stroke-width='0.5'/%3E%3Ccircle cx='27' cy='5.5' r='1.8' fill='%230A6E6E' stroke='%23F5B727' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: top center;
+  pointer-events: none;
+}
+
+/* Delicate Rajasthani jali lattice texture over warm sandstone */
+.indian-jaali-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23D97706' stroke-width='0.85' stroke-opacity='0.14'%3E%3Cpath d='M24 2 L46 24 L24 46 L2 24 Z'/%3E%3Ccircle cx='24' cy='24' r='6' stroke='%23B81D4E' stroke-opacity='0.13'/%3E%3Cpath d='M24 12 L27 21 L36 24 L27 27 L24 36 L21 27 L12 24 L21 21 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+/* Subtle Rajasthani Bandhani tie-dye diamond dotwork pattern */
+.rajasthan-bandhani-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none'%3E%3Cpath d='M22 4 L40 22 L22 40 L4 22 Z' stroke='%23B81D4E' stroke-width='0.7' stroke-opacity='0.12' stroke-dasharray='2 2'/%3E%3Ccircle cx='22' cy='4' r='1.2' fill='%23D97706' fill-opacity='0.28'/%3E%3Ccircle cx='40' cy='22' r='1.2' fill='%230A6E6E' fill-opacity='0.24'/%3E%3Ccircle cx='22' cy='40' r='1.2' fill='%23D97706' fill-opacity='0.28'/%3E%3Ccircle cx='4' cy='22' r='1.2' fill='%230A6E6E' fill-opacity='0.24'/%3E%3Ccircle cx='22' cy='22' r='2' stroke='%23B81D4E' stroke-width='0.8' stroke-opacity='0.2'/%3E%3Ccircle cx='22' cy='22' r='0.9' fill='%23F5B727' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 44px 44px;
+}
+
+/* Golden jali overlay for the royal plum-maroon footer */
+.indian-jaali-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23F5B727' stroke-width='0.8' stroke-opacity='0.13'%3E%3Cpath d='M24 2 L46 24 L24 46 L2 24 Z'/%3E%3Ccircle cx='24' cy='24' r='5' stroke='%235EEAD4' stroke-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+/* Sunlit vibrant Jaipur courtyard hero wash */
+.rajasthan-hero-wash {
+  background-image:
+    radial-gradient(circle at 10% 16%, rgba(245, 183, 39, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 90% 10%, rgba(184, 29, 78, 0.18) 0%, transparent 44%),
+    radial-gradient(circle at 72% 88%, rgba(10, 110, 110, 0.15) 0%, transparent 42%),
+    radial-gradient(circle at 26% 85%, rgba(41, 61, 122, 0.08) 0%, transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23D97706' stroke-width='0.75' stroke-opacity='0.12'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Ccircle cx='28' cy='28' r='7' stroke='%23B81D4E' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, auto, auto, 56px 56px;
+}
+
+/* Vibrant Rajasthani double-ruled brass & rani-pink frame */
+.indian-frame {
+  position: relative;
+  border: 1.5px solid #d9822b;
+  box-shadow:
+    inset 0 0 0 4px #fffdfa,
+    inset 0 0 0 5.5px rgba(184, 29, 78, 0.26);
+}
+
+/* Peacock-teal accented heritage ledger frame for Rasoi pairings */
+.rajasthan-teal-frame {
+  position: relative;
+  border: 1.5px solid #0a6e6e;
+  box-shadow:
+    inset 0 0 0 4px #fffdfa,
+    inset 0 0 0 5.5px rgba(217, 119, 6, 0.32);
+}
+
+/* Hawa Mahal jharokha arched media niche */
+.jharokha-arch {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  border: 1.5px solid #dda15e;
+}
+
+/* Festive marigold & rani-pink refill voucher border */
+.indian-voucher {
+  position: relative;
+  border: 1.5px solid #d97706;
+  box-shadow:
+    inset 0 0 0 5px #fff6e5,
+    inset 0 0 0 6.5px rgba(184, 29, 78, 0.45);
 }
 
 @keyframes slideInLeft {

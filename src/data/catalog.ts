@@ -240,7 +240,7 @@ export const TASTING_FLIGHTS: TastingFlight[] = [
     jarSize: '4 × 100g mini glass jars + kraft keepsake box',
     price: 690,
     compareAtPrice: 820,
-    subtitle: 'Wrapped in forest-green linen paper with a tasting guide and brass spoon.',
+    subtitle: 'Wrapped in royal-maroon linen paper with a tasting guide and brass spoon.',
     occasion: 'Diwali & Housewarming',
     includedFlavors: [
       'Kathal Pickle (Jackfruit)',

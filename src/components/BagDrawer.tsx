@@ -127,20 +127,20 @@ export function BagDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#1A1918]/45 backdrop-blur-[2px] animate-fade-backdrop"
+      className="fixed inset-0 z-50 flex justify-end bg-[#26110E]/45 backdrop-blur-[2px] animate-fade-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label="Shopping bag"
       onClick={resetAndClose}
     >
       <div
-        className="w-full max-w-md bg-[#F8F7F4] h-full flex flex-col border-l border-[#E2DFD8] animate-slide-in-right shadow-xl"
+        className="w-full max-w-md bg-[#FFF6E5] h-full flex flex-col border-l border-[#E4BA82] animate-slide-in-right shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#E2DFD8] bg-white flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#E4BA82] bg-[#FFFDFA] flex items-center justify-between">
           <div>
-            <h2 className="font-display text-xl font-medium text-[#1A1918]">
+            <h2 className="font-display text-xl font-medium text-[#26110E]">
               {step === 'confirmed'
                 ? 'Order confirmed'
                 : step === 'checkout'
@@ -148,7 +148,7 @@ export function BagDrawer({
                   : 'Your Picklebox bag'}
             </h2>
             {step === 'bag' && (
-              <p className="text-xs text-[#5C5852] tabular-nums">
+              <p className="text-xs text-[#64382A] tabular-nums">
                 {items.reduce((s, i) => s + i.quantity, 0)} items · Free Pune delivery over ₹
                 {FREE_DELIVERY_THRESHOLD}
               </p>
@@ -157,7 +157,7 @@ export function BagDrawer({
           <button
             type="button"
             onClick={resetAndClose}
-            className="p-2 text-[#5C5852] hover:text-[#1A1918] transition-colors cursor-pointer"
+            className="p-2 text-[#64382A] hover:text-[#26110E] transition-colors cursor-pointer"
             aria-label="Close bag"
           >
             <X className="w-5 h-5" strokeWidth={1.75} />
@@ -168,42 +168,42 @@ export function BagDrawer({
         <div key={step} className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-5 animate-step-slide">
           {step === 'confirmed' && lastOrder ? (
             <div className="space-y-5">
-              <div className="p-5 bg-white border border-[#E2DFD8]">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#1F3A2C] mb-2">
+              <div className="p-5 bg-[#FFFDFA] border border-[#E4BA82]">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#B81D4E] mb-2">
                   <Check className="w-4 h-4" strokeWidth={2.5} />
                   <span>Order #{lastOrder.orderNumber}</span>
                 </div>
-                <p className="font-display text-2xl font-medium text-[#1A1918]">
+                <p className="font-display text-2xl font-medium text-[#26110E]">
                   Thank you, {lastOrder.customerName}.
                 </p>
-                <p className="text-sm text-[#5C5852] mt-2 leading-relaxed">
+                <p className="text-sm text-[#64382A] mt-2 leading-relaxed">
                   {lastOrder.fulfillment === 'pickup'
                     ? `Reserved for local pickup: ${lastOrder.addressOrSlot}.`
                     : `Preparing fresh dispatch to ${lastOrder.addressOrSlot}.`}
                 </p>
-                <p className="text-xs text-[#5C5852] mt-2">
+                <p className="text-xs text-[#64382A] mt-2">
                   Payment: UPI upon confirmation · {lastOrder.phone}
                 </p>
               </div>
 
-              <div className="bg-white border border-[#E2DFD8] divide-y divide-[#E2DFD8]">
+              <div className="bg-[#FFFDFA] border border-[#E4BA82] divide-y divide-[#E4BA82]">
                 {lastOrder.items.map((item) => (
                   <div
                     key={item.key}
                     className="px-4 py-3 flex items-center justify-between text-sm"
                   >
                     <div>
-                      <p className="font-medium text-[#1A1918]">
+                      <p className="font-medium text-[#26110E]">
                         {item.quantity} × {item.name}
                       </p>
-                      <p className="text-xs text-[#5C5852]">{item.variantLabel}</p>
+                      <p className="text-xs text-[#64382A]">{item.variantLabel}</p>
                     </div>
-                    <span className="tabular-nums font-medium text-[#1A1918]">
+                    <span className="tabular-nums font-medium text-[#26110E]">
                       ₹{item.unitPrice * item.quantity}
                     </span>
                   </div>
                 ))}
-                <div className="px-4 py-3 flex items-center justify-between text-sm font-semibold text-[#1A1918] bg-[#F0EEE9]">
+                <div className="px-4 py-3 flex items-center justify-between text-sm font-semibold text-[#26110E] bg-[#FBE6D6]">
                   <span>Total paid / due</span>
                   <span className="tabular-nums">₹{lastOrder.total}</span>
                 </div>
@@ -212,22 +212,22 @@ export function BagDrawer({
               <button
                 type="button"
                 onClick={resetAndClose}
-                className="w-full py-2.5 px-4 text-sm font-medium text-[#F8F7F4] bg-[#1F3A2C] hover:bg-[#162B20] transition-colors rounded-sm cursor-pointer"
+                className="w-full py-2.5 px-4 text-sm font-medium text-[#FFF6E5] bg-[#B81D4E] hover:bg-[#92143B] transition-colors rounded-sm cursor-pointer"
               >
                 Continue browsing
               </button>
             </div>
           ) : items.length === 0 ? (
             <div className="py-16 text-center">
-              <p className="font-display text-xl text-[#1A1918]">Your bag is empty</p>
-              <p className="text-sm text-[#5C5852] mt-2 max-w-xs mx-auto">
+              <p className="font-display text-xl text-[#26110E]">Your bag is empty</p>
+              <p className="text-sm text-[#64382A] mt-2 max-w-xs mx-auto">
                 Add a seasonal drop jar, build a 3-jar tasting flight, or tap a meal pairing to
                 get started.
               </p>
               <button
                 type="button"
                 onClick={resetAndClose}
-                className="mt-6 px-5 py-2.5 text-sm font-medium text-[#F8F7F4] bg-[#1F3A2C] hover:bg-[#162B20] transition-colors rounded-sm cursor-pointer"
+                className="mt-6 px-5 py-2.5 text-sm font-medium text-[#FFF6E5] bg-[#B81D4E] hover:bg-[#92143B] transition-colors rounded-sm cursor-pointer"
               >
                 Explore seasonal drops
               </button>
@@ -235,39 +235,39 @@ export function BagDrawer({
           ) : step === 'bag' ? (
             <div className="space-y-6">
               {/* Item list */}
-              <ul className="divide-y divide-[#E2DFD8] border-y border-[#E2DFD8] bg-white">
+              <ul className="divide-y divide-[#E4BA82] border-y border-[#E4BA82] bg-[#FFFDFA]">
                 {items.map((item) => (
                   <li key={item.key} className="p-4 flex gap-3.5">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-sm font-medium text-[#1A1918] leading-snug">
+                        <h3 className="text-sm font-medium text-[#26110E] leading-snug">
                           {item.name}
                         </h3>
-                        <span className="text-sm font-semibold text-[#1A1918] tabular-nums shrink-0">
+                        <span className="text-sm font-semibold text-[#26110E] tabular-nums shrink-0">
                           ₹{item.unitPrice * item.quantity}
                         </span>
                       </div>
-                      <p className="text-xs text-[#5C5852] mt-0.5">{item.variantLabel}</p>
+                      <p className="text-xs text-[#64382A] mt-0.5">{item.variantLabel}</p>
                       {item.isPreOrder && item.dispatchNote && (
-                        <p className="text-xs text-[#9A5B13] mt-1">{item.dispatchNote}</p>
+                        <p className="text-xs text-[#D97706] mt-1">{item.dispatchNote}</p>
                       )}
                       <div className="mt-3 flex items-center justify-between">
-                        <div className="inline-flex items-center border border-[#E2DFD8] bg-[#F8F7F4]">
+                        <div className="inline-flex items-center border border-[#E4BA82] bg-[#FFF6E5]">
                           <button
                             type="button"
                             onClick={() => onUpdateQty(item.key, -1)}
-                            className="p-1.5 text-[#1A1918] hover:bg-[#F0EEE9] cursor-pointer"
+                            className="p-1.5 text-[#26110E] hover:bg-[#FBE6D6] cursor-pointer"
                             aria-label={`Decrease quantity of ${item.name}`}
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
-                          <span className="px-3 text-xs font-medium tabular-nums text-[#1A1918]">
+                          <span className="px-3 text-xs font-medium tabular-nums text-[#26110E]">
                             {item.quantity}
                           </span>
                           <button
                             type="button"
                             onClick={() => onUpdateQty(item.key, 1)}
-                            className="p-1.5 text-[#1A1918] hover:bg-[#F0EEE9] cursor-pointer"
+                            className="p-1.5 text-[#26110E] hover:bg-[#FBE6D6] cursor-pointer"
                             aria-label={`Increase quantity of ${item.name}`}
                           >
                             <Plus className="w-3.5 h-3.5" />
@@ -276,7 +276,7 @@ export function BagDrawer({
                         <button
                           type="button"
                           onClick={() => onRemoveItem(item.key)}
-                          className="p-1.5 text-[#5C5852] hover:text-[#8F2D1E] transition-colors cursor-pointer"
+                          className="p-1.5 text-[#64382A] hover:text-[#B52328] transition-colors cursor-pointer"
                           aria-label={`Remove ${item.name}`}
                         >
                           <Trash2 className="w-4 h-4" strokeWidth={1.75} />
@@ -289,15 +289,15 @@ export function BagDrawer({
 
               {/* Fulfillment toggle */}
               <div>
-                <p className="text-xs font-medium text-[#5C5852] mb-2">Fulfillment</p>
-                <div className="grid grid-cols-2 gap-1 p-1 bg-[#F0EEE9] rounded-sm">
+                <p className="text-xs font-medium text-[#64382A] mb-2">Fulfillment</p>
+                <div className="grid grid-cols-2 gap-1 p-1 bg-[#FBE6D6] rounded-sm">
                   <button
                     type="button"
                     onClick={() => setFulfillment('delivery')}
                     className={`py-2 px-3 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
                       fulfillment === 'delivery'
-                        ? 'bg-white text-[#1A1918] shadow-xs'
-                        : 'text-[#5C5852] hover:text-[#1A1918]'
+                        ? 'bg-[#FFFDFA] text-[#26110E] shadow-xs'
+                        : 'text-[#64382A] hover:text-[#26110E]'
                     }`}
                   >
                     Home Delivery
@@ -307,15 +307,15 @@ export function BagDrawer({
                     onClick={() => setFulfillment('pickup')}
                     className={`py-2 px-3 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
                       fulfillment === 'pickup'
-                        ? 'bg-white text-[#1A1918] shadow-xs'
-                        : 'text-[#5C5852] hover:text-[#1A1918]'
+                        ? 'bg-[#FFFDFA] text-[#26110E] shadow-xs'
+                        : 'text-[#64382A] hover:text-[#26110E]'
                     }`}
                   >
                     PCMC / Pune Pickup (₹0)
                   </button>
                 </div>
                 {fulfillment === 'pickup' && (
-                  <p className="mt-2 text-xs text-[#1F3A2C]">
+                  <p className="mt-2 text-xs text-[#B81D4E]">
                     {selectedPickupSummary
                       ? `Selected slot: ${selectedPickupSummary}`
                       : 'Default slot: Wakad · Friday, 5:30 PM – 8:00 PM'}
@@ -335,17 +335,17 @@ export function BagDrawer({
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="Promo code (try REFILL10)"
-                    className="flex-1 min-h-[40px] px-3 py-2 text-xs bg-white border border-[#E2DFD8] rounded-sm focus:outline-none focus:border-[#1F3A2C]"
+                    className="flex-1 min-h-[40px] px-3 py-2 text-xs bg-[#FFFDFA] border border-[#E4BA82] rounded-sm focus:outline-none focus:border-[#B81D4E]"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 text-xs font-medium text-[#1A1918] border border-[#1A1918] hover:bg-[#1A1918] hover:text-white transition-colors rounded-sm whitespace-nowrap cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium text-[#26110E] border border-[#26110E] hover:bg-[#26110E] hover:text-white transition-colors rounded-sm whitespace-nowrap cursor-pointer"
                   >
                     Apply
                   </button>
                 </form>
                 {appliedPromoCode && (
-                  <div className="mt-2 flex items-center justify-between text-xs text-[#1F3A2C]">
+                  <div className="mt-2 flex items-center justify-between text-xs text-[#B81D4E]">
                     <span>Code {appliedPromoCode} applied</span>
                     <button
                       type="button"
@@ -353,7 +353,7 @@ export function BagDrawer({
                         onApplyPromo(null);
                         setPromoFeedback(null);
                       }}
-                      className="text-[#5C5852] hover:text-[#8F2D1E] cursor-pointer"
+                      className="text-[#64382A] hover:text-[#B52328] cursor-pointer"
                     >
                       Remove
                     </button>
@@ -362,7 +362,7 @@ export function BagDrawer({
                 {promoFeedback && (
                   <p
                     className={`mt-1.5 text-xs ${
-                      promoFeedback.ok ? 'text-[#1F3A2C]' : 'text-[#8F2D1E]'
+                      promoFeedback.ok ? 'text-[#B81D4E]' : 'text-[#B52328]'
                     }`}
                   >
                     {promoFeedback.message}
@@ -375,13 +375,13 @@ export function BagDrawer({
               <button
                 type="button"
                 onClick={() => setStep('bag')}
-                className="text-xs font-medium text-[#5C5852] hover:text-[#1A1918] underline underline-offset-4 cursor-pointer"
+                className="text-xs font-medium text-[#64382A] hover:text-[#26110E] underline underline-offset-4 cursor-pointer"
               >
                 Back to bag summary
               </button>
 
               <div>
-                <label className="block text-xs font-medium text-[#1A1918] mb-1">
+                <label className="block text-xs font-medium text-[#26110E] mb-1">
                   Full name
                 </label>
                 <input
@@ -390,12 +390,12 @@ export function BagDrawer({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Rohan Deshmukh"
-                  className="w-full min-h-[42px] px-3.5 py-2 text-sm bg-white border border-[#E2DFD8] rounded-sm focus:outline-none focus:border-[#1F3A2C]"
+                  className="w-full min-h-[42px] px-3.5 py-2 text-sm bg-[#FFFDFA] border border-[#E4BA82] rounded-sm focus:outline-none focus:border-[#B81D4E]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#1A1918] mb-1">
+                <label className="block text-xs font-medium text-[#26110E] mb-1">
                   Mobile number (WhatsApp updates)
                 </label>
                 <input
@@ -404,14 +404,14 @@ export function BagDrawer({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="9822012345"
-                  className="w-full min-h-[42px] px-3.5 py-2 text-sm bg-white border border-[#E2DFD8] rounded-sm focus:outline-none focus:border-[#1F3A2C]"
+                  className="w-full min-h-[42px] px-3.5 py-2 text-sm bg-[#FFFDFA] border border-[#E4BA82] rounded-sm focus:outline-none focus:border-[#B81D4E]"
                 />
               </div>
 
               {fulfillment === 'delivery' ? (
                 <>
                   <div>
-                    <label className="block text-xs font-medium text-[#1A1918] mb-1">
+                    <label className="block text-xs font-medium text-[#26110E] mb-1">
                       Delivery address
                     </label>
                     <textarea
@@ -420,11 +420,11 @@ export function BagDrawer({
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="Flat / Society, Street, Area"
-                      className="w-full px-3.5 py-2 text-sm bg-white border border-[#E2DFD8] rounded-sm focus:outline-none focus:border-[#1F3A2C]"
+                      className="w-full px-3.5 py-2 text-sm bg-[#FFFDFA] border border-[#E4BA82] rounded-sm focus:outline-none focus:border-[#B81D4E]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#1A1918] mb-1">
+                    <label className="block text-xs font-medium text-[#26110E] mb-1">
                       Pincode
                     </label>
                     <input
@@ -435,32 +435,32 @@ export function BagDrawer({
                       value={pincode}
                       onChange={(e) => setPincode(e.target.value)}
                       placeholder="411027"
-                      className="w-full min-h-[42px] px-3.5 py-2 text-sm bg-white border border-[#E2DFD8] rounded-sm tabular-nums focus:outline-none focus:border-[#1F3A2C]"
+                      className="w-full min-h-[42px] px-3.5 py-2 text-sm bg-[#FFFDFA] border border-[#E4BA82] rounded-sm tabular-nums focus:outline-none focus:border-[#B81D4E]"
                     />
                   </div>
                 </>
               ) : (
-                <div className="p-4 bg-white border border-[#E2DFD8]">
-                  <p className="text-xs font-medium text-[#1A1918]">Pickup window</p>
-                  <p className="text-sm text-[#5C5852] mt-1">
+                <div className="p-4 bg-[#FFFDFA] border border-[#E4BA82]">
+                  <p className="text-xs font-medium text-[#26110E]">Pickup window</p>
+                  <p className="text-sm text-[#64382A] mt-1">
                     {selectedPickupSummary ||
                       `${PICKUP_HUBS[0].area} · ${PICKUP_HUBS[0].slots[0].day}, ${PICKUP_HUBS[0].slots[0].window}`}
                   </p>
-                  <p className="text-xs text-[#1F3A2C] mt-1.5">
+                  <p className="text-xs text-[#B81D4E] mt-1.5">
                     Bring clean rinsed Picklebox jars for ₹40 instant credit at pickup.
                   </p>
                 </div>
               )}
 
-              <div className="p-3.5 bg-white border border-[#E2DFD8]">
-                <p className="text-xs font-medium text-[#1A1918]">Payment method</p>
-                <p className="text-xs text-[#5C5852] mt-1">
+              <div className="p-3.5 bg-[#FFFDFA] border border-[#E4BA82]">
+                <p className="text-xs font-medium text-[#26110E]">Payment method</p>
+                <p className="text-xs text-[#64382A] mt-1">
                   Prepaid via UPI link shared on WhatsApp after order confirmation.
                 </p>
               </div>
 
               {formError && (
-                <p className="text-xs font-medium text-[#8F2D1E]" role="alert">
+                <p className="text-xs font-medium text-[#B52328]" role="alert">
                   {formError}
                 </p>
               )}
@@ -470,25 +470,25 @@ export function BagDrawer({
 
         {/* Footer totals & CTA */}
         {items.length > 0 && step !== 'confirmed' && (
-          <div className="px-6 py-5 bg-white border-t border-[#E2DFD8] space-y-3">
+          <div className="px-6 py-5 bg-[#FFFDFA] border-t border-[#E4BA82] space-y-3">
             <div className="space-y-1.5 text-sm">
-              <div className="flex justify-between text-[#5C5852]">
+              <div className="flex justify-between text-[#64382A]">
                 <span>Subtotal</span>
                 <span className="tabular-nums">₹{subtotal}</span>
               </div>
               {discount > 0 && (
-                <div className="flex justify-between text-[#1F3A2C]">
+                <div className="flex justify-between text-[#B81D4E]">
                   <span>Discount ({appliedPromoCode})</span>
                   <span className="tabular-nums">−₹{discount}</span>
                 </div>
               )}
-              <div className="flex justify-between text-[#5C5852]">
+              <div className="flex justify-between text-[#64382A]">
                 <span>{fulfillment === 'pickup' ? 'Local pickup' : 'Delivery'}</span>
                 <span className="tabular-nums">
                   {deliveryFee === 0 ? 'Free' : `₹${deliveryFee}`}
                 </span>
               </div>
-              <div className="flex justify-between font-semibold text-[#1A1918] pt-2 border-t border-[#E2DFD8]">
+              <div className="flex justify-between font-semibold text-[#26110E] pt-2 border-t border-[#E4BA82]">
                 <span>Total</span>
                 <span className="tabular-nums">₹{total}</span>
               </div>
@@ -498,7 +498,7 @@ export function BagDrawer({
               <button
                 type="button"
                 onClick={() => setStep('checkout')}
-                className="w-full py-3 px-4 text-sm font-medium text-[#F8F7F4] bg-[#1F3A2C] hover:bg-[#162B20] transition-colors rounded-sm cursor-pointer"
+                className="w-full py-3 px-4 text-sm font-medium text-[#FFF6E5] bg-[#B81D4E] hover:bg-[#92143B] transition-colors rounded-sm cursor-pointer"
               >
                 Proceed to Checkout
               </button>
@@ -506,7 +506,7 @@ export function BagDrawer({
               <button
                 type="submit"
                 form="picklebox-checkout-form"
-                className="w-full py-3 px-4 text-sm font-medium text-[#F8F7F4] bg-[#1F3A2C] hover:bg-[#162B20] transition-colors rounded-sm cursor-pointer"
+                className="w-full py-3 px-4 text-sm font-medium text-[#FFF6E5] bg-[#B81D4E] hover:bg-[#92143B] transition-colors rounded-sm cursor-pointer"
               >
                 Place Order · ₹{total}
               </button>

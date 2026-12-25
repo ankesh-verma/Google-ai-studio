@@ -39,18 +39,18 @@ export function Countdown({ targetTimestamp, label }: CountdownProps) {
 
   if (isExpired) {
     return (
-      <div className="flex items-center justify-between py-2.5 border-y border-[#E2DFD8] text-xs">
-        <span className="text-[#5C5852]">{label}</span>
-        <span className="font-medium text-[#1A1918]">Closed for this run</span>
+      <div className="flex items-center justify-between py-2.5 border-y border-[#E4BA82] text-xs">
+        <span className="text-[#64382A]">{label}</span>
+        <span className="font-medium text-[#26110E]">Closed for this run</span>
       </div>
     );
   }
 
   return (
-    <div className="flex items-center justify-between gap-2 py-2.5 border-y border-[#E2DFD8] text-xs">
-      <span className="text-[#5C5852] whitespace-nowrap truncate">{label}</span>
+    <div className="flex items-center justify-between gap-2 py-2.5 border-y border-[#E4BA82] text-xs">
+      <span className="text-[#64382A] whitespace-nowrap truncate">{label}</span>
       <span
-        className="font-semibold text-[#1A1918] tabular-nums tracking-tight whitespace-nowrap shrink-0"
+        className="font-semibold text-[#26110E] tabular-nums tracking-tight whitespace-nowrap shrink-0"
         aria-live="off"
       >
         {days}d {pad(hours)}h {pad(minutes)}m {pad(seconds)}s

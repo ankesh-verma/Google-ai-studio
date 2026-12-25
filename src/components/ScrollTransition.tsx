@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { MandalaLogo } from './MandalaLogo';
 
 interface ScrollSectionProps {
   children: ReactNode;
@@ -229,8 +230,9 @@ export function ParallaxBanner({
   return (
     <section
       aria-label={headline}
-      className="relative w-full h-[360px] sm:h-[420px] lg:h-[460px] overflow-hidden bg-[#1A1918] border-y border-[#E2DFD8]"
+      className="relative w-full h-[380px] sm:h-[440px] lg:h-[480px] overflow-hidden bg-[#26110E]"
     >
+      <div className="rajasthan-trim absolute top-0 left-0 right-0 z-20" aria-hidden="true" />
       <div className="absolute inset-0">
         <ParallaxLayer rangeY={56} scale={1.22} className="w-full h-full">
           <img
@@ -243,19 +245,23 @@ export function ParallaxBanner({
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#1A1918]/85 via-[#1A1918]/45 to-[#1A1918]/25"
+        className="absolute inset-0 bg-gradient-to-t from-[#4A0B24]/92 via-[#293D7A]/52 to-[#5A102A]/28"
       />
       <div className="relative z-10 h-full max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col justify-end pb-12 sm:pb-16">
         <ParallaxLayer rangeY={-18} scale={1} className="max-w-2xl">
-          <p className="text-xs font-medium text-[#E8E4DC] mb-2.5">{kicker}</p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-tight text-[#F8F7F4]">
+          <div className="inline-flex items-center gap-2.5 mb-3">
+            <MandalaLogo size={24} variant="light" />
+            <p className="text-xs font-semibold text-[#F5B727] tracking-wide">{kicker}</p>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-semibold leading-[1.12] tracking-tight text-[#FFF6E5]">
             {headline}
           </h2>
-          <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#E8E4DC]/90 max-w-[52ch]">
+          <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#FCEFD9]/95 max-w-[52ch]">
             {caption}
           </p>
         </ParallaxLayer>
       </div>
+      <div className="rajasthan-trim absolute bottom-0 left-0 right-0 z-20" aria-hidden="true" />
     </section>
   );
 }
@@ -330,11 +336,11 @@ export function ScrollProgressRail() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-16 left-0 right-0 z-40 h-[2px] bg-transparent pointer-events-none"
+      className="fixed top-[70px] left-0 right-0 z-40 h-[3px] bg-transparent pointer-events-none"
     >
       <div
         ref={barRef}
-        className="h-full w-full bg-[#1F3A2C] origin-left will-change-transform"
+        className="h-full w-full bg-gradient-to-r from-[#B81D4E] via-[#F5B727] to-[#0A6E6E] origin-left will-change-transform"
         style={{ transform: 'scaleX(0)' }}
       />
     </div>

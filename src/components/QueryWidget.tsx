@@ -135,25 +135,25 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
           role="dialog"
           aria-modal="false"
           aria-labelledby="query-widget-title"
-          className="w-[calc(100vw-2rem)] sm:w-[360px] max-h-[80vh] overflow-y-auto bg-white border border-[#E2DFD8] shadow-xl rounded-sm animate-step-slide"
+          className="w-[calc(100vw-2rem)] sm:w-[360px] max-h-[80vh] overflow-y-auto bg-[#FFFDFA] border border-[#E4BA82] shadow-xl rounded-sm animate-step-slide"
         >
           {/* Header */}
-          <div className="px-5 py-4 border-b border-[#E2DFD8] bg-[#F8F7F4] flex items-start justify-between gap-3">
+          <div className="px-5 py-4 border-b border-[#E4BA82] bg-[#FFF6E5] flex items-start justify-between gap-3">
             <div>
               <h2
                 id="query-widget-title"
-                className="font-display text-lg font-medium text-[#1A1918] leading-tight"
+                className="font-display text-lg font-medium text-[#26110E] leading-tight"
               >
                 Send a query
               </h2>
-              <p className="text-xs text-[#5C5852] mt-0.5 truncate">
+              <p className="text-xs text-[#64382A] mt-0.5 truncate">
                 To: {RECIPIENT_EMAIL}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1 text-[#5C5852] hover:text-[#1A1918] transition-colors cursor-pointer"
+              className="p-1 text-[#64382A] hover:text-[#26110E] transition-colors cursor-pointer"
               aria-label="Close query box"
             >
               <X className="w-4 h-4" strokeWidth={1.75} />
@@ -162,14 +162,14 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
 
           {submitted ? (
             <div className="p-5 space-y-4">
-              <div className="p-3.5 bg-[#F0EEE9] border border-[#E2DFD8]">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F3A2C]">
+              <div className="p-3.5 bg-[#FBE6D6] border border-[#E4BA82]">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B81D4E]">
                   <Check className="w-4 h-4" strokeWidth={2.5} />
                   <span>Ready to send ({submitted.id})</span>
                 </div>
-                <p className="mt-1.5 text-xs text-[#5C5852] leading-relaxed">
+                <p className="mt-1.5 text-xs text-[#64382A] leading-relaxed">
                   Your email draft to{' '}
-                  <span className="font-medium text-[#1A1918]">{RECIPIENT_EMAIL}</span> has
+                  <span className="font-medium text-[#26110E]">{RECIPIENT_EMAIL}</span> has
                   been opened in your mail app. If it did not launch automatically, use the
                   button below.
                 </p>
@@ -178,7 +178,7 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
               <div className="flex flex-col gap-2">
                 <a
                   href={submitted.mailtoHref}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-[#F8F7F4] bg-[#1F3A2C] hover:bg-[#162B20] transition-colors rounded-sm whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-[#FFF6E5] bg-[#B81D4E] hover:bg-[#92143B] transition-colors rounded-sm whitespace-nowrap"
                 >
                   <Mail className="w-4 h-4" strokeWidth={1.75} />
                   <span>Open Email App</span>
@@ -186,11 +186,11 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 text-xs font-medium text-[#1A1918] border border-[#E2DFD8] hover:border-[#1A1918] transition-colors rounded-sm cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 text-xs font-medium text-[#26110E] border border-[#E4BA82] hover:border-[#26110E] transition-colors rounded-sm cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#1F3A2C]" strokeWidth={2.5} />
+                      <Check className="w-3.5 h-3.5 text-[#B81D4E]" strokeWidth={2.5} />
                       <span>Copied message text</span>
                     </>
                   ) : (
@@ -205,7 +205,7 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
               <button
                 type="button"
                 onClick={resetForm}
-                className="w-full text-xs font-medium text-[#5C5852] hover:text-[#1A1918] underline underline-offset-4 cursor-pointer"
+                className="w-full text-xs font-medium text-[#64382A] hover:text-[#26110E] underline underline-offset-4 cursor-pointer"
               >
                 Write another query
               </button>
@@ -215,7 +215,7 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
               <div>
                 <label
                   htmlFor="query-name"
-                  className="block text-xs font-medium text-[#1A1918] mb-1"
+                  className="block text-xs font-medium text-[#26110E] mb-1"
                 >
                   Your name
                 </label>
@@ -228,14 +228,14 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
                     if (error) setError('');
                   }}
                   placeholder="Priya Joshi"
-                  className="w-full min-h-[40px] px-3 py-2 text-sm bg-[#F8F7F4] border border-[#E2DFD8] text-[#1A1918] rounded-sm focus:outline-none focus:border-[#1F3A2C]"
+                  className="w-full min-h-[40px] px-3 py-2 text-sm bg-[#FFF6E5] border border-[#E4BA82] text-[#26110E] rounded-sm focus:outline-none focus:border-[#B81D4E]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="query-email"
-                  className="block text-xs font-medium text-[#1A1918] mb-1"
+                  className="block text-xs font-medium text-[#26110E] mb-1"
                 >
                   Your email
                 </label>
@@ -248,14 +248,14 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
                     if (error) setError('');
                   }}
                   placeholder="you@example.com"
-                  className="w-full min-h-[40px] px-3 py-2 text-sm bg-[#F8F7F4] border border-[#E2DFD8] text-[#1A1918] rounded-sm focus:outline-none focus:border-[#1F3A2C]"
+                  className="w-full min-h-[40px] px-3 py-2 text-sm bg-[#FFF6E5] border border-[#E4BA82] text-[#26110E] rounded-sm focus:outline-none focus:border-[#B81D4E]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="query-topic"
-                  className="block text-xs font-medium text-[#1A1918] mb-1"
+                  className="block text-xs font-medium text-[#26110E] mb-1"
                 >
                   Topic
                 </label>
@@ -263,7 +263,7 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
                   id="query-topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="w-full min-h-[40px] px-3 py-2 text-sm bg-[#F8F7F4] border border-[#E2DFD8] text-[#1A1918] rounded-sm focus:outline-none focus:border-[#1F3A2C]"
+                  className="w-full min-h-[40px] px-3 py-2 text-sm bg-[#FFF6E5] border border-[#E4BA82] text-[#26110E] rounded-sm focus:outline-none focus:border-[#B81D4E]"
                 >
                   {TOPICS.map((item) => (
                     <option key={item} value={item}>
@@ -276,7 +276,7 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
               <div>
                 <label
                   htmlFor="query-message"
-                  className="block text-xs font-medium text-[#1A1918] mb-1"
+                  className="block text-xs font-medium text-[#26110E] mb-1"
                 >
                   Message
                 </label>
@@ -289,19 +289,19 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
                     if (error) setError('');
                   }}
                   placeholder="Ask about ingredients, custom spice levels, bulk orders, or pickup..."
-                  className="w-full px-3 py-2 text-sm bg-[#F8F7F4] border border-[#E2DFD8] text-[#1A1918] rounded-sm focus:outline-none focus:border-[#1F3A2C]"
+                  className="w-full px-3 py-2 text-sm bg-[#FFF6E5] border border-[#E4BA82] text-[#26110E] rounded-sm focus:outline-none focus:border-[#B81D4E]"
                 />
               </div>
 
               {error && (
-                <p className="text-xs font-medium text-[#8F2D1E]" role="alert">
+                <p className="text-xs font-medium text-[#B52328]" role="alert">
                   {error}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-[#F8F7F4] bg-[#1F3A2C] hover:bg-[#162B20] transition-colors rounded-sm whitespace-nowrap cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-[#FFF6E5] bg-[#B81D4E] hover:bg-[#92143B] transition-colors rounded-sm whitespace-nowrap cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <span>Send Query</span>
@@ -317,7 +317,7 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close query form' : 'Open query form'}
-        className="inline-flex items-center gap-2 h-11 px-4 text-sm font-medium text-[#F8F7F4] bg-[#1F3A2C] hover:bg-[#162B20] border border-[#162B20] shadow-md rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3A2C]"
+        className="inline-flex items-center gap-2 h-11 px-4 text-sm font-medium text-[#FFF6E5] bg-[#B81D4E] hover:bg-[#92143B] border border-[#92143B] shadow-md rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B81D4E]"
       >
         {isOpen ? (
           <>
