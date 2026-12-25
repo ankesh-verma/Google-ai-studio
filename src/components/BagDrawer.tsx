@@ -127,14 +127,14 @@ export function BagDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#1A1918]/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-[#1A1918]/45 backdrop-blur-[2px] animate-fade-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label="Shopping bag"
       onClick={resetAndClose}
     >
       <div
-        className="w-full max-w-md bg-[#F8F7F4] h-full flex flex-col border-l border-[#E2DFD8]"
+        className="w-full max-w-md bg-[#F8F7F4] h-full flex flex-col border-l border-[#E2DFD8] animate-slide-in-right shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -165,7 +165,7 @@ export function BagDrawer({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div key={step} className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-5 animate-step-slide">
           {step === 'confirmed' && lastOrder ? (
             <div className="space-y-5">
               <div className="p-5 bg-white border border-[#E2DFD8]">

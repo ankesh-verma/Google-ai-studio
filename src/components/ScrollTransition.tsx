@@ -3,15 +3,20 @@ import { useEffect, useRef, type ReactNode } from 'react';
 interface ScrollSectionProps {
   children: ReactNode;
   className?: string;
+  side?: 'left' | 'right' | 'center';
 }
 
 /**
  * Continuous bidirectional scroll transition wrapper.
- * Smoothly interpolates opacity, translateY, and subtle scale directly from
- * scroll position on every frame so both upcoming and previous sections glide
- * fluidly without abrupt threshold snaps.
+ * Smoothly interpolates opacity, horizontal/vertical slide, and subtle scale
+ * directly from scroll position on every frame so both upcoming and previous
+ * sections glide fluidly sideways and vertically without abrupt snaps.
  */
-export function ScrollSection({ children, className = '' }: ScrollSectionProps) {
+export function ScrollSection({
+  children,
+  className = '',
+  side = 'center',
+}: ScrollSectionProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -32,27 +37,22 @@ export function ScrollSection({ children, className = '' }: ScrollSectionProps) 
     let targetProgress = 0;
     let isLooping = false;
 
-    // Normalized position: -1 (well below viewport), 0 (in focus), +1 (well above viewport)
+    const xSign = side === 'left' ? -1 : side === 'right' ? 1 : 0;
+
     const computeTarget = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
 
-      if (rect.top > vh) {
-        return -1;
-      }
-      if (rect.bottom < 0) {
-        return 1;
-      }
+      if (rect.top > vh) return -1;
+      if (rect.bottom < 0) return 1;
 
-      // Fade/glide in smoothly across bottom 32% of viewport
       const enterStart = vh;
-      const enterEnd = vh * 0.68;
+      const enterEnd = vh * 0.66;
       if (rect.top > enterEnd) {
         const t = (rect.top - enterEnd) / Math.max(1, enterStart - enterEnd);
         return -Math.min(1, Math.max(0, t));
       }
 
-      // Fade/glide out gently across top 28% of viewport
       const exitStart = vh * 0.28;
       const exitEnd = -Math.min(rect.height * 0.15, 60);
       if (rect.bottom < exitStart) {
@@ -65,14 +65,14 @@ export function ScrollSection({ children, className = '' }: ScrollSectionProps) 
 
     const applyVisual = (p: number) => {
       const dist = Math.abs(p);
-      // Ease curve keeps mid-screen crystal crisp (100% opacity, scale 1)
       const eased = dist * dist * (3 - 2 * dist);
       const opacity = 1 - eased * 0.34;
-      const translateY = p < 0 ? eased * 32 : -eased * 22;
-      const scale = 1 - eased * 0.018;
+      const translateY = p < 0 ? eased * 24 : -eased * 18;
+      const translateX = p < 0 ? xSign * eased * 44 : -xSign * eased * 32;
+      const scale = 1 - eased * 0.016;
 
       el.style.opacity = opacity.toFixed(3);
-      el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      el.style.transform = `translate3d(${translateX.toFixed(2)}px, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
     };
 
     const tick = () => {
@@ -84,7 +84,6 @@ export function ScrollSection({ children, className = '' }: ScrollSectionProps) 
         rafId = null;
         return;
       }
-      // Silky exponential lerp toward target scroll position
       currentProgress += diff * 0.14;
       applyVisual(currentProgress);
       rafId = window.requestAnimationFrame(tick);
@@ -98,7 +97,6 @@ export function ScrollSection({ children, className = '' }: ScrollSectionProps) 
       }
     };
 
-    // Snap initial visual immediately on mount so above-the-fold hero is crisp instantly
     currentProgress = computeTarget();
     targetProgress = currentProgress;
     applyVisual(currentProgress);
@@ -111,12 +109,154 @@ export function ScrollSection({ children, className = '' }: ScrollSectionProps) 
       window.removeEventListener('resize', schedule);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [side]);
 
   return (
     <div ref={ref} className={`will-change-[transform,opacity] ${className}`}>
       {children}
     </div>
+  );
+}
+
+/**
+ * Viewport-relative parallax layer for images and editorial elements anywhere on the page.
+ * Shifts smoothly inside its container as the element travels across the viewport.
+ */
+export function ParallaxLayer({
+  children,
+  rangeY = 26,
+  scale = 1.12,
+  className = '',
+}: {
+  children: ReactNode;
+  rangeY?: number;
+  scale?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      el.style.transform = 'none';
+      return;
+    }
+
+    let rafId: number | null = null;
+    let currentOffset = 0;
+    let targetOffset = 0;
+    let looping = false;
+
+    const computeOffset = () => {
+      const parent = el.parentElement ?? el;
+      const rect = parent.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      // -1 when element center is at bottom edge, 0 at viewport center, +1 at top edge
+      const center = rect.top + rect.height / 2;
+      const normalized = (vh / 2 - center) / Math.max(1, vh / 2 + rect.height / 2);
+      const clamped = Math.max(-1, Math.min(1, normalized));
+      return clamped * rangeY;
+    };
+
+    const apply = (offsetY: number) => {
+      el.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0) scale(${scale})`;
+    };
+
+    const tick = () => {
+      const diff = targetOffset - currentOffset;
+      if (Math.abs(diff) < 0.15) {
+        currentOffset = targetOffset;
+        apply(currentOffset);
+        looping = false;
+        rafId = null;
+        return;
+      }
+      currentOffset += diff * 0.16;
+      apply(currentOffset);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const schedule = () => {
+      targetOffset = computeOffset();
+      if (!looping) {
+        looping = true;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    currentOffset = computeOffset();
+    targetOffset = currentOffset;
+    apply(currentOffset);
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [rangeY, scale]);
+
+  return (
+    <div ref={ref} className={`will-change-transform ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Full-bleed editorial parallax window with depth-separated photography and foreground copy.
+ */
+export function ParallaxBanner({
+  imageSrc,
+  imageAlt,
+  kicker,
+  headline,
+  caption,
+}: {
+  imageSrc: string;
+  imageAlt: string;
+  kicker: string;
+  headline: string;
+  caption: string;
+}) {
+  return (
+    <section
+      aria-label={headline}
+      className="relative w-full h-[360px] sm:h-[420px] lg:h-[460px] overflow-hidden bg-[#1A1918] border-y border-[#E2DFD8]"
+    >
+      <div className="absolute inset-0">
+        <ParallaxLayer rangeY={56} scale={1.22} className="w-full h-full">
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover"
+          />
+        </ParallaxLayer>
+      </div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#1A1918]/85 via-[#1A1918]/45 to-[#1A1918]/25"
+      />
+      <div className="relative z-10 h-full max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col justify-end pb-12 sm:pb-16">
+        <ParallaxLayer rangeY={-18} scale={1} className="max-w-2xl">
+          <p className="text-xs font-medium text-[#E8E4DC] mb-2.5">{kicker}</p>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-tight text-[#F8F7F4]">
+            {headline}
+          </h2>
+          <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#E8E4DC]/90 max-w-[52ch]">
+            {caption}
+          </p>
+        </ParallaxLayer>
+      </div>
+    </section>
   );
 }
 
@@ -206,7 +346,7 @@ export function ScrollProgressRail() {
  */
 export function HeroParallax({
   children,
-  speed = 0.08,
+  speed = 0.12,
   className = '',
 }: {
   children: ReactNode;
@@ -229,8 +369,8 @@ export function HeroParallax({
     const apply = (y: number) => {
       const el = ref.current;
       if (!el) return;
-      const offset = Math.max(-44, Math.min(44, y * speed));
-      const scale = speed > 0 ? 1 + Math.min(0.045, (y / 900) * 0.045) : 1;
+      const offset = Math.max(-72, Math.min(72, y * speed));
+      const scale = speed > 0 ? 1.06 + Math.min(0.08, (y / 800) * 0.08) : 1;
       el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
     };
 

@@ -3,6 +3,7 @@ import { Bell, Check, Mail, X } from 'lucide-react';
 import type { DropItem, DropStatus, WaitlistEntry } from '../types/store';
 import { Countdown } from './Countdown';
 import { SafeImage } from './SafeImage';
+import { ParallaxLayer } from './ScrollTransition';
 
 type FilterTab = 'all' | DropStatus;
 
@@ -194,13 +195,15 @@ export function SeasonalDrops({
               className="group flex flex-col h-full bg-white border border-[#E2DFD8] transition-transform duration-200 hover:-translate-y-0.5"
             >
               <div className="aspect-[4/3] w-full overflow-hidden bg-[#F0EEE9]">
-                <SafeImage
-                  src={drop.image}
-                  alt={`${drop.name} (${drop.localName}) homemade pickle jar`}
-                  fallbackTitle={drop.name}
-                  accentHex={drop.accentHex}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
+                <ParallaxLayer rangeY={22} scale={1.12} className="w-full h-full">
+                  <SafeImage
+                    src={drop.image}
+                    alt={`${drop.name} (${drop.localName}) homemade pickle jar`}
+                    fallbackTitle={drop.name}
+                    accentHex={drop.accentHex}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </ParallaxLayer>
               </div>
 
               <div className="flex flex-col flex-1 p-5 sm:p-6">

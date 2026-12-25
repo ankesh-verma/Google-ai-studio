@@ -112,14 +112,14 @@ export function Header({
       {/* Slide-out Left Options Drawer */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-start bg-[#1A1918]/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex justify-start bg-[#1A1918]/45 backdrop-blur-[2px] animate-fade-backdrop"
           role="dialog"
           aria-modal="true"
           aria-label="Picklebox menu options"
           onClick={() => setMenuOpen(false)}
         >
           <aside
-            className="w-full max-w-[320px] h-full bg-[#F8F7F4] border-r border-[#E2DFD8] flex flex-col justify-between"
+            className="w-full max-w-[320px] h-full bg-[#F8F7F4] border-r border-[#E2DFD8] flex flex-col justify-between animate-slide-in-left shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div>

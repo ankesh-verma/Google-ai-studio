@@ -9,6 +9,7 @@ import { RefillAndPickup } from './components/RefillAndPickup';
 import { SafeImage } from './components/SafeImage';
 import {
   HeroParallax,
+  ParallaxBanner,
   ScrollProgressRail,
   ScrollSection,
 } from './components/ScrollTransition';
@@ -323,7 +324,7 @@ export default function App() {
           <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
               <HeroParallax
-                speed={-0.04}
+                speed={-0.09}
                 className="lg:col-span-6 flex flex-col justify-center py-4 lg:py-8"
               >
                 <p className="text-xs font-medium text-[#5C5852] mb-3">
@@ -356,7 +357,7 @@ export default function App() {
               </HeroParallax>
 
               <div className="lg:col-span-6 min-h-[300px] sm:min-h-[380px] overflow-hidden bg-[#F0EEE9] border border-[#E2DFD8]">
-                <HeroParallax speed={0.07} className="w-full h-full">
+                <HeroParallax speed={0.14} className="w-full h-full">
                   <SafeImage
                     src={IMAGES.hero}
                     alt="Four glass jars of Picklebox homemade Indian pickles on limestone counter with brass tasting spoon"
@@ -398,7 +399,7 @@ export default function App() {
         </ScrollSection>
 
         {/* Seasonal & Pre-Order Drops */}
-        <ScrollSection>
+        <ScrollSection side="right">
           <SeasonalDrops
             drops={SEASONAL_DROPS}
             targetTimestamps={targetTimestamps}
@@ -410,8 +411,17 @@ export default function App() {
           />
         </ScrollSection>
 
+        {/* Full-bleed Parallax Editorial Interlude */}
+        <ParallaxBanner
+          imageSrc={IMAGES.flightBox}
+          imageAlt="Picklebox four-jar tasting box on limestone counter in morning sunlight"
+          kicker="Pimpri-Chinchwad home kitchen · Sun-cured craft"
+          headline="Slow spices, glass jars, zero shortcuts."
+          caption="Every batch is hand-sliced, salted, and rested in natural sunlight before being sealed in reusable glass — built for everyday dal-rice bowls and thoughtful gifting."
+        />
+
         {/* Tasting Flights & Festive Gifting */}
-        <ScrollSection>
+        <ScrollSection side="left">
           <TastingFlights
             onAddFlight={handleAddFlight}
             onAddCustomFlight={handleAddCustomFlight}
@@ -419,12 +429,12 @@ export default function App() {
         </ScrollSection>
 
         {/* Meal-Pairing Guides */}
-        <ScrollSection>
+        <ScrollSection side="right">
           <MealPairings onAddPairingJar={handleAddPairingJar} />
         </ScrollSection>
 
         {/* Refill Perks & PCMC / Pune Pickup */}
-        <ScrollSection>
+        <ScrollSection side="left">
           <RefillAndPickup
             appliedPromoCode={appliedPromoCode}
             selectedPickupSlotId={pickupSelection?.slotId ?? null}
@@ -437,7 +447,7 @@ export default function App() {
         </ScrollSection>
 
         {/* Customer Feedback */}
-        <ScrollSection>
+        <ScrollSection side="right">
           <FeedbackSection onNotify={showToast} />
         </ScrollSection>
       </main>

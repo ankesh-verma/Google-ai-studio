@@ -135,7 +135,7 @@ export function QueryWidget({ onNotify }: QueryWidgetProps) {
           role="dialog"
           aria-modal="false"
           aria-labelledby="query-widget-title"
-          className="w-[calc(100vw-2rem)] sm:w-[360px] max-h-[80vh] overflow-y-auto bg-white border border-[#E2DFD8] shadow-xl rounded-sm"
+          className="w-[calc(100vw-2rem)] sm:w-[360px] max-h-[80vh] overflow-y-auto bg-white border border-[#E2DFD8] shadow-xl rounded-sm animate-step-slide"
         >
           {/* Header */}
           <div className="px-5 py-4 border-b border-[#E2DFD8] bg-[#F8F7F4] flex items-start justify-between gap-3">

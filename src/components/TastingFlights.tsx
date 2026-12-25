@@ -3,6 +3,7 @@ import { Gift, Minus, Plus, X } from 'lucide-react';
 import { FLIGHT_FLAVORS, TASTING_FLIGHTS } from '../data/catalog';
 import type { TastingFlight } from '../types/store';
 import { SafeImage } from './SafeImage';
+import { ParallaxLayer } from './ScrollTransition';
 
 interface TastingFlightsProps {
   onAddFlight: (flight: TastingFlight) => void;
@@ -227,12 +228,14 @@ export function TastingFlights({ onAddFlight, onAddCustomFlight }: TastingFlight
               className="flex flex-col bg-white border border-[#E2DFD8] h-full"
             >
               <div className="aspect-[16/10] w-full overflow-hidden bg-[#F0EEE9]">
-                <SafeImage
-                  src={flight.image}
-                  alt={flight.name}
-                  fallbackTitle={flight.name}
-                  className="w-full h-full object-cover"
-                />
+                <ParallaxLayer rangeY={24} scale={1.12} className="w-full h-full">
+                  <SafeImage
+                    src={flight.image}
+                    alt={flight.name}
+                    fallbackTitle={flight.name}
+                    className="w-full h-full object-cover"
+                  />
+                </ParallaxLayer>
               </div>
               <div className="p-6 sm:p-7 flex flex-col flex-1">
                 <div className="text-xs text-[#5C5852] mb-2">
